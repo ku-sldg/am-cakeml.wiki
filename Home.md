@@ -66,7 +66,7 @@ Now, we provide a definition for the `my_print` FFI function in `my_print_ffi.c`
 #include <stdio.h>
 
 void ffimy_print(const uint8_t * arg, const long arg_len, uint8_t * out, const long out_len) {
-  printf("Printing from C: %s", (char *)in);
+  printf("Printing from C: %s", (char *)arg);
   if (out_len >= 1)
     out[0] = 1;    
 }
