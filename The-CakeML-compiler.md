@@ -51,4 +51,4 @@ If we look at `basis_ffi.c`, we see a function `void cml_exit(int arg)` and a fu
 
 As we use more parts of the standard library, we may see more undefined symbols, all of which correspond to functions in `basis_ffi.c`.
 
-When we define our own FFI functions, they will also appear as undefined symbols in the binary. This is described in detail in [Writing FFI functions](../Writing-FFI-functions).
+When we define our own FFI functions, they will also appear as undefined symbols in the binary. This is described in detail in [Writing FFI functions](https://github.com/ku-sldg/am-cakeml/wiki/Writing-FFI-functions).
