@@ -59,4 +59,4 @@ nm -u MyPrint.o
                 U ffimy_print
                 U ffiwrite
 ```
-If we compare this to the object file we looked at [here](../The-CakeML-compiler), we notice an extra undefined symbol: `ffimy_print`. For every FFI function `#(foo)`, the CakeML compiler will include an undefined symbol `ffifoo` in the binary. CakeML essentially acts as C would when it sees the external function declaration: `extern void ffifoo(uint8_t *c, long clen, uint8_t *a, long alen);`.
+If we compare this to the object file we looked at [here](/The-CakeML-compiler), we notice an extra undefined symbol: `ffimy_print`. For every FFI function `#(foo)`, the CakeML compiler will include an undefined symbol `ffifoo` in the binary. CakeML essentially acts as C would when it sees the external function declaration: `extern void ffifoo(uint8_t *c, long clen, uint8_t *a, long alen);`.
