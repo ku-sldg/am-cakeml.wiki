@@ -466,7 +466,7 @@ Fused multiply-add
 ### fromString: string → Word64.word ###
 `Double.fromString xs`
 
-Convert a string to a double.
+Convert a string to a double. Note this only parses `-` negation.
 
 ### sqrt: Word64.word → Word64.word ###
 `Double.sqrt x`
@@ -476,7 +476,7 @@ Square root
 ### toString: Word64.word → string ###
 `Double.toString x`
 
-Convert a double to string.
+Convert a double to string. This only produces `-` negation.
 
 ### +: Word64.word → Word64.word → Word64.word ###
 `Double.+ x y`
