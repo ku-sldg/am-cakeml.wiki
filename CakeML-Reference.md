@@ -1241,7 +1241,7 @@ The longest prefix of `xs` that satisfies `pred` is the first string returned th
 
 Converts a character into a size 1 string.
 
-### strcat`: string → string → string ###
+### strcat: string → string → string ###
 `String.strcat xs ys`
 
 See [`^`](#-string--string--string).
