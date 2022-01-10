@@ -157,9 +157,9 @@ Projects a pair to its second component. See also [`fst`](#fst-%CE%B1--%CE%B2--%
 Uncurries a function. See also [`curry`](#curry-%CE%B1--%CE%B2--%CE%B3--%CE%B1--%CE%B2--%CE%B3).
 
 ### update: α → β → (α → β) → α → β ###
-`update x y f z`
+`fun update x y f z = if z == x then y else f x`
 
-No idea what this does
+Create a modification of the function `f` where `x` maps to `y`.
 
 ### while: (α → bool) → (α → α) → α → α ###
 `while cond body init`
@@ -316,12 +316,12 @@ Performs a lexicographic ordering of the two arrays using the ordering `ord`.
 ### copy: α Array.array → α Array.array → int → unit ###
 `Array.copy xs ys offset`
 
-No idea.
+Copies the entire contents of array `xs` into array `ys`, starting from index `offset` in `ys`. An exception may be raised if `ys` is not large enough.
 
 ### copyVec: α Vector.vector → α Array.array → int → unit ###
 `Array.copyVec xs ys offset`
 
-No idea.
+Copies the entire contents of vector `xs` into array `ys`, starting from index `offset` in `ys`. An exception may be raised if `ys` is not large enough.
 
 ### exists: (α → bool) → α Array.array → bool ###
 `Array.exists pred xs`
@@ -449,6 +449,8 @@ Returns the entire command line split up into a list.
 
 ### name: unit → string ###
 `CommandLine.name ()`
+
+Returns the name of the executable.
 
 ## Double ##
 <div id="double_abs" class="function">
@@ -581,7 +583,7 @@ See [`div`](#div-int--int--int).
 ### fromNatString: string → int option ###
 `Int.fromNatString xs`
 
-No idea
+Presumably like [`fromString`](#fromstring-string--int-option), but limited to parsing naturals.
 
 ### fromString: string → int option ###
 `Int.fromString xs`
@@ -866,6 +868,8 @@ Unzips the list of pairs `xys` into a pair of lists `(xs, ys)` where `xs` is the
 ### update: α → int → α list → α list ###
 `List.update value idx xs`
 
+Returns list `xs` where index `idx` holds value `value`. Presumably throws exception if `idx` is out of bounds.
+
 ### zip: α list × β list → (α × β) list ###
 `List.zip (xs, ys)`
 
@@ -942,14 +946,15 @@ Forms the union of two maps.
 ## Marshalling ##
 
 ### n2w2: int → byte_array → int → unit ###
-`Marshalling.n2w2`
+`Marshalling.n2w2 i b j`
 
-No idea
+Writes marshalled (serialized) `i` into byte array `b`, starting from index `j`. Expects integer to fit into two words (bytes). Used by the FFI.
+Inverse of w22n.
 
 ### w22n: byte_array → int → int ###
-`Marshalling.w22n`
+`Marshalling.w22n b i`
 
-No idea
+Unmarshalls (deserializes) the integer in byte array `b` at index `i`. Inverse of `n2w2`.
 
 ## Option ##
 
@@ -1547,8 +1552,12 @@ Creates a byte array of size `n` all of whose elements are `w`.
 ### copy: byte_array → int → int → byte_array → int → unit ###
 `Word8Array.copy bs1 m n bs2 p`
 
+Copies the `n` elements of byte array `bs1` into byte array `bs2`, starting from index `m` in `bs1` and index `p` in `bs2`.
+
 ### copyVec: string → int → int → byte_array → int → unit ###
 `Word8Array.copyVec xs m n bs p`
+
+Copies the `n` elements of string `xs` into byte array `bs`, starting from index `m` in `xs` and index `p` in `bs`.
 
 ### findi: (Word8.word → bool) → byte_array → (int × Word8.word) option ###
 `Word8Array.findi pred bs`
