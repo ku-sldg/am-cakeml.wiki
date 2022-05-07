@@ -36,3 +36,17 @@ You can now build the program as described in the repo README, with the command 
 
 ## Template app
 The basic skeleton for a new app is provided in `apps/template`. You may wish to copy this directory to start out, and then make changes as necessary.
+
+## Cross-compiling
+
+If you need to cross-compile the AM to another architecture (say from x86-64 to ARMv8), you will need to configure a number of CMake variables to fit your use case.
+
+First, make sure you have the appropriate cross-compiler for C. For instance GCC's cross-compiler to 64-bit ARM is called `aarch64-linux-gnu-gcc` (which you can download on Ubuntu via `sudo apt install gcc-aarch64-linux-gnu`).
+
+From your build directory, invoke `ccmake .` to bring up the configuration menu. First, change the `CMAKE_C_COMPILER` variable to `aarch64-linux-gnu-gcc`, or whichever C compiler you wish to use. After changing a CMake variable, press `c` to re-configure. You'll want to reconfigure after each change you make, because some changes will nullify others.
+
+Next, change the `TARGET_ARCH` variable to `armv8`, or whichever architecture is appropriate. This affects what flags are passed to the HACL* library during compilation.
+
+Next, you may need to change the `CAKE` and `CAKE_FLAGS` variables. If you are compiling to a 32-bit architecture, you will need to change `CAKE` such that it uses the version of the CakeML compiler which target 32-bit architectures. You may also need to explicitly declare the target architecture by adding `--target=<foo>` to `CAKE_FLAGS`, where `<foo>` is replaced by the target architecture, i.e. `arm8`. The possible values for the 64-bit-targeting compiler are `x64`, `arm8`, `mips` and `riscv`. For the 32-bit-targeting compiler, the options are `arm7` and `ag32`.
+
+Finally, you will likely wish to enable `STATIC_LINKING`. Finish by pressing `g` to use this configuration.
